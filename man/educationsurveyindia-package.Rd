@@ -14,8 +14,8 @@ Query India's National Sample Survey (NSS) 80th round Comprehensive Modular Surv
 Useful links:
 \itemize{
   \item \url{https://esi.saketlab.org}
-  \item \url{https://github.com/saketkc/educationsurveyindia}
-  \item Report bugs at \url{https://github.com/saketkc/educationsurveyindia/issues}
+  \item \url{https://github.com/saketlab/educationsurveyindia}
+  \item Report bugs at \url{https://github.com/saketlab/educationsurveyindia/issues}
 }
 
 }

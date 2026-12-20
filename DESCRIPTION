@@ -13,8 +13,8 @@ Description: Query India's National Sample Survey (NSS) 80th round
     Statistics and Programme Implementation ('MoSPI') microdata portal
     <https://microdata.gov.in>.
 License: MIT + file LICENSE
-URL: https://esi.saketlab.org, https://github.com/saketkc/educationsurveyindia
-BugReports: https://github.com/saketkc/educationsurveyindia/issues
+URL: https://esi.saketlab.org, https://github.com/saketlab/educationsurveyindia
+BugReports: https://github.com/saketlab/educationsurveyindia/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)

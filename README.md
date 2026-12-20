@@ -7,7 +7,7 @@ R interface to India's NSS 80th round Comprehensive Modular Survey on Education
 
 ```r
 # install.packages("pak")
-pak::pak("saketkc/educationsurveyindia")
+pak::pak("saketlab/educationsurveyindia")
 pak::pak("saketlab/mospiR")   # only to download the data
 ```
 
