@@ -1,4 +1,4 @@
-# educationsurveyindia
+# educationsurveyindia <img src="man/figures/logo.png" align="right" height="139" alt="educationsurveyindia logo" />
 
 R interface to India's NSS 80th round Comprehensive Modular Survey on Education
 (CMS-E, 2025) unit-level microdata, via DuckDB-backed Parquet files.
