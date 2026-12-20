@@ -2,7 +2,7 @@ Package: educationsurveyindia
 Title: Access Indian National Sample Survey Education Microdata
 Version: 0.1.0
 Authors@R:
-    person("Saket", "Choudhary", , "saketc@iitb.ac.in", role = c("aut", "cre", "cph"),
+    person("Saket", "Choudhary", , "saketc@iitb.ac.in", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-5202-7633"))
 Description: Query India's National Sample Survey (NSS) 80th round
     Comprehensive Modular Survey on Education (CMS-E, 2025) unit-level
@@ -19,12 +19,15 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)
 Imports:
-    cli,
+    cli (>= 3.1.0),
     DBI,
     dplyr,
     duckdb,
     rlang,
-    tibble
+    tibble,
+    stats,
+    tools,
+    utils
 Suggests:
     arrow,
     dbplyr,
@@ -46,4 +49,4 @@ VignetteBuilder: knitr
 Additional_repositories: https://saketlab.r-universe.dev
 Config/Needs/website: arrow, ggplot2, haven, readxl, scales, sf
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

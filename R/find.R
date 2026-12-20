@@ -39,8 +39,7 @@ esi_find <- function(con, keyword, table = NULL, fuzzy = FALSE,
     "  FROM labels.meta_variable_labels",
     where,
     ") WHERE similarity >= ?",
-    "ORDER BY similarity DESC",
-    "LIMIT 20"
+    "ORDER BY similarity DESC"
   )
   params <- if (!is.null(table)) {
     list(keyword, keyword, table, fuzzy_threshold)

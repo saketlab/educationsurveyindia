@@ -15,3 +15,11 @@ test_that("esi_available_data reports row counts", {
   expect_equal(avail$n_records[avail$table_name == "household"], 4)
   expect_equal(avail$n_records[avail$table_name == "person"], 3)
 })
+
+test_that("the default directory is ESI_DATA_DIR, else the option", {
+  withr::local_options(esi.data_dir = "opt")
+  withr::local_envvar(ESI_DATA_DIR = "")
+  expect_equal(.esi_default_dir(), "opt")
+  withr::local_envvar(ESI_DATA_DIR = "env")
+  expect_equal(.esi_default_dir(), "env")
+})

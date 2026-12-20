@@ -13,29 +13,31 @@ esi_cli(args = commandArgs(trailingOnly = TRUE))
 Exit status (\code{0L} on success, \code{1L} on error), invisibly.
 }
 \description{
-Entry point behind the \code{esi} script shipped in the package's \verb{exec/}
-directory. Put it on your \code{PATH} with:
+Runs the \code{esi} command-line tool from R. To type \code{esi} in a terminal, use
+\code{\link[=esi_install_cli]{esi_install_cli()}} one time. For the full list of commands and options,
+use \verb{esi help}:
 }
 \details{
-\if{html}{\out{<div class="sourceCode sh">}}\preformatted{ln -s "$(Rscript -e 'cat(system.file("exec", "esi", package = "educationsurveyindia"))')" ~/.local/bin/esi
+\if{html}{\out{<div class="sourceCode sh">}}\preformatted{esi indicators coaching              # list or search the indicators
+esi estimate coaching_rate --by state --sort desc --top 10
+esi vars enrolment                   # search the variables
+esi surveys                          # the NSS education rounds
+esi build                            # download, then build the Parquet files
+esi download --rounds 75,80          # raw files of other rounds
 }\if{html}{\out{</div>}}
 
-or call it without installing the script:
-\verb{Rscript -e 'educationsurveyindia::esi_cli()' build}.
-
-Commands:
-\itemize{
-\item \verb{esi download [--raw-dir DIR] [--overwrite]}: \code{\link[=esi_download]{esi_download()}}.
-\item \verb{esi build [--output-dir DIR] [--raw-dir DIR] [--overwrite]}:
-\code{\link[=esi_build]{esi_build()}}; downloads into \verb{<output-dir>/raw} first unless
-\code{--raw-dir} is given.
-\item \verb{esi info [--data-dir DIR]}: tables and row counts of a built
-directory, via \code{\link[=esi_available_data]{esi_available_data()}}.
-}
+The data directory is \code{--data-dir}, else the \code{ESI_DATA_DIR} environment
+variable, else the \code{esi.data_dir} option, else
+\code{tools::R_user_dir("educationsurveyindia", "data")}.
 
 The API key is read from the \code{MOSPI_KEY} environment variable only, so it
 never appears in the process list or shell history.
 }
 \examples{
 esi_cli("help")
+esi_cli(c("indicators", "coaching"))
+esi_cli(c("estimate", "coaching_rate", "--data-dir", esi_example_data()))
+}
+\seealso{
+\code{\link[=esi_install_cli]{esi_install_cli()}}, \code{\link[=esi_indicators]{esi_indicators()}}
 }

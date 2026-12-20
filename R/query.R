@@ -46,7 +46,7 @@ esi_school_participation <- function(con, by = "state") {
          / NULLIF(SUM(weight), 0) AS enrolment_rate
      FROM person
      %s",
-    .select_by(by), .group_by(by)
+    .select_by(con, by), .group_by(by)
   )
   tibble::as_tibble(DBI::dbGetQuery(con, sql))
 }
@@ -83,19 +83,25 @@ esi_expenditure_by_state <- function(con, by = "state") {
      FROM person
      WHERE currently_enrolled_school = '1'
      %s",
-    .select_by(by), .group_by(by)
+    .select_by(con, by), .group_by(by)
   )
   tibble::as_tibble(DBI::dbGetQuery(con, sql))
 }
 
-#' Household-level education spending summary by state
+#' Household summary by state
 #'
-#' Weighted mean usual monthly consumption expenditure allocated to
-#' education-attending households, from the `household` table.
+#' Weighted mean usual monthly consumption expenditure of all households, from
+#' the `household` table.
+#'
+#' `share_with_student` is not the share of households with a student. It uses
+#' `any_member_attending_school`, which asks about *erstwhile* household
+#' members: persons who left the household to study. For the enrolment of
+#' current members, use [esi_school_participation()].
 #'
 #' @param con Connection from [esi_connect()].
-#' @return Tibble with `state`, `n_households`, `share_with_student`,
-#'   `mean_monthly_expenditure`.
+#' @return Tibble with `state`, `n_households`, `share_with_student` (weighted
+#'   share of households with an erstwhile member who studies) and
+#'   `mean_monthly_expenditure` (rupees).
 #' @export
 #' @examples
 #' con <- esi_connect(esi_example_data())
@@ -145,20 +151,14 @@ esi_coaching <- function(con, by = "state") {
      FROM person
      WHERE currently_enrolled_school = '1'
      %s",
-    .select_by(by), .group_by(by)
+    .select_by(con, by), .group_by(by)
   )
   tibble::as_tibble(DBI::dbGetQuery(con, sql))
 }
 
 #' Expenditure line items of CMS-E, school expenditure first
 #' @noRd
-.ESI_EXPENSE_CATEGORIES <- c(
-  "school_exp_course_fee", "school_exp_transport", "school_exp_uniform",
-  "school_exp_textbooks_stationery", "school_exp_other",
-  "private_coaching_exp_course_fee", "private_coaching_exp_transport",
-  "private_coaching_exp_uniform", "private_coaching_exp_textbooks_material",
-  "private_coaching_exp_other", "hostel_fee_expenditure"
-)
+.ESI_EXPENSE_CATEGORIES <- .ESI_INDICATORS$column[.ESI_INDICATORS$fun == "esi_expenditure_by_category"]
 
 #' Education expenditure by category
 #'
@@ -187,7 +187,7 @@ esi_expenditure_by_category <- function(con, by = NULL) {
   sql <- sprintf(
     "SELECT %s COUNT(*) AS n_students, %s
      FROM person WHERE currently_enrolled_school = '1' %s",
-    .select_by(by), paste(means, collapse = ", "), .group_by(by)
+    .select_by(con, by), paste(means, collapse = ", "), .group_by(by)
   )
   wide <- DBI::dbGetQuery(con, sql)
   keep <- setdiff(names(wide), cols)
@@ -199,7 +199,17 @@ esi_expenditure_by_category <- function(con, by = NULL) {
 
 #' SQL fragments for an optional `by` grouping
 #' @noRd
-.select_by <- function(by) if (is.null(by)) "" else paste0(paste(by, collapse = ", "), ",")
+.select_by <- function(con, by) {
+  if (is.null(by)) {
+    return("")
+  }
+  # by goes into the SQL text, so only column names pass
+  bad <- setdiff(by, .esi_columns(con, "person"))
+  if (length(bad)) {
+    cli::cli_abort("{.val {bad}} is not a column of the {.val person} table.")
+  }
+  paste0(paste(by, collapse = ", "), ",")
+}
 
 #' @noRd
 .group_by <- function(by) {

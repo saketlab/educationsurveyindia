@@ -6,9 +6,9 @@ R interface to India's NSS 80th round Comprehensive Modular Survey on Education
 ## Install
 
 ```r
-install.packages("educationsurveyindia")
-# downloading data also needs mospiR:
-install.packages("mospiR", repos = c("https://saketlab.r-universe.dev", getOption("repos")))
+# install.packages("pak")
+pak::pak("saketkc/educationsurveyindia")
+pak::pak("saketlab/mospiR")   # only to download the data
 ```
 
 ## Build the data (one-time)
@@ -27,17 +27,21 @@ See `vignette("building-the-data")` for the full walkthrough.
 
 ### Command line
 
-The package ships an `esi` script. Put it on your `PATH`:
+Install the `esi` command one time from R. The directory must be on your `PATH`:
 
-```sh
-ln -s "$(Rscript -e 'cat(system.file("exec", "esi", package = "educationsurveyindia"))')" ~/.local/bin/esi
+```r
+educationsurveyindia::esi_install_cli("~/.local/bin")
 ```
 
 ```sh
+esi indicators coaching            # list or search the indicators (no data needed)
+esi surveys                        # the NSS education rounds
 esi build                          # download (if needed) + build into <data dir>
 esi build --output-dir /data/cmse  # elsewhere
-esi download --overwrite           # re-download raw files only
-esi info                           # tables and row counts
+esi download --rounds 71,75        # raw files of other rounds
+esi status                         # tables and row counts
+esi estimate coaching_rate --by state --sort desc --top 10
+esi estimate total_expenditure --by sector,gender --out spending.csv
 esi help
 ```
 
@@ -65,13 +69,19 @@ esi_available_data(con)
 
 esi_school_participation(con)          # weighted enrolment rate by state
 esi_expenditure_by_state(con)          # mean school/coaching spend by state
-esi_state_household_summary(con)       # household-level education spending
+esi_indicators()                       # every indicator the package estimates
 
 esi_find(con, "coaching")              # search variable labels
 esi_decode(con, "household", "sector", c("1", "2"))  # -> "rural", "urban"
 
 esi_disconnect(con)
 ```
+
+## Other surveys
+
+[bharatverse](https://bharatverse.saketlab.org) joins this package with the National
+Family Health Surveys, the Longitudinal Ageing Study in India and the consumption
+expenditure surveys, and tells you which indicators are comparable.
 
 ## License
 

@@ -6,6 +6,8 @@
 \alias{educationsurveyindia-package}
 \title{educationsurveyindia: Access Indian National Sample Survey Education Microdata}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Query India's National Sample Survey (NSS) 80th round Comprehensive Modular Survey on Education (CMS-E, 2025) unit-level microdata on household, person and erstwhile-member education participation and expenditure, through 'DuckDB' views over 'Parquet' files built from the official release. Also downloads every NSS education survey round (1986-87 to 2025) from the Ministry of Statistics and Programme Implementation ('MoSPI') microdata portal \url{https://microdata.gov.in}.
 }
 \seealso{
@@ -18,11 +20,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Saket Choudhary \email{saketc@iitb.ac.in} (\href{https://orcid.org/0000-0001-5202-7633}{ORCID}) [copyright holder]
+\strong{Maintainer}: Saket Choudhary \email{saketc@iitb.ac.in} (\href{https://orcid.org/0000-0001-5202-7633}{ORCID})
 
 Authors:
 \itemize{
-  \item Saket Choudhary \email{saketc@iitb.ac.in} (\href{https://orcid.org/0000-0001-5202-7633}{ORCID}) [copyright holder]
+  \item Saket Choudhary \email{saketc@iitb.ac.in} (\href{https://orcid.org/0000-0001-5202-7633}{ORCID})
 }
 
 }

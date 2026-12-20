@@ -56,8 +56,7 @@ esi_surveys <- function() {
 #' pick up what is missing.
 #'
 #' @param dest_dir Destination directory. Defaults to a `rounds`
-#'   subdirectory of `getOption("esi.data_dir")`, or of
-#'   [tools::R_user_dir()] when that option is unset.
+#'   subdirectory of the default `output_dir` of [esi_build()].
 #' @param rounds Character vector of rounds to download (see the `round`
 #'   column of [esi_surveys()]). `NULL` (default) downloads all of them.
 #' @param api_key MoSPI API key. If `NULL`, reads `MOSPI_KEY` from the

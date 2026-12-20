@@ -35,8 +35,8 @@ the same code.
 4. Install the packages for the build:
 
    ```{r}
-   install.packages("mospiR", repos = c("https://saketlab.r-universe.dev", getOption("repos")))
-   install.packages(c("arrow", "haven", "readxl"))
+install.packages("mospiR", repos = c("https://saketlab.r-universe.dev", getOption("repos")))
+install.packages(c("arrow", "haven", "readxl"))
    ```
 
 ## The data directory
@@ -44,7 +44,8 @@ the same code.
 All the functions use one data directory. The default directory is
 `tools::R_user_dir("educationsurveyindia", "data")`.
 
-To use a different directory, set the `esi.data_dir` option in `~/.Rprofile`:
+To use a different directory, set the `ESI_DATA_DIR` environment variable, or set the
+`esi.data_dir` option in `~/.Rprofile`. If you set both, the package uses `ESI_DATA_DIR`:
 
 ```{r}
 options(esi.data_dir = "~/data/education")
@@ -88,7 +89,7 @@ esi_build(output_dir = "/data/cmse")
 the Parquet files.
 
 ```{r}
-esi_download()                  # into <data dir>/raw
+esi_download() # into <data dir>/raw
 esi_download("/data/cmse/raw")
 ```
 
@@ -121,9 +122,9 @@ the microdata in each format, the DDI codebook, the questionnaires, the
 reports, and the code lists. Each round goes into `<data dir>/rounds/`.
 
 ```{r}
-res <- esi_download_all()                 # all rounds, less than 1 GB
-esi_download_all(rounds = c("64", "75"))  # only these rounds
-res$missing                               # the files that did not download
+res <- esi_download_all() # all rounds, less than 1 GB
+esi_download_all(rounds = c("64", "75")) # only these rounds
+res$missing # the files that did not download
 ```
 
 The function does not download a file again if the file is on your

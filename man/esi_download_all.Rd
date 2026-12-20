@@ -13,8 +13,7 @@ esi_download_all(
 }
 \arguments{
 \item{dest_dir}{Destination directory. Defaults to a \code{rounds}
-subdirectory of \code{getOption("esi.data_dir")}, or of
-\code{\link[tools:R_user_dir]{tools::R_user_dir()}} when that option is unset.}
+subdirectory of the default \code{output_dir} of \code{\link[=esi_build]{esi_build()}}.}
 
 \item{rounds}{Character vector of rounds to download (see the \code{round}
 column of \code{\link[=esi_surveys]{esi_surveys()}}). \code{NULL} (default) downloads all of them.}

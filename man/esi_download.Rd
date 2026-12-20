@@ -12,7 +12,7 @@ esi_download(
 }
 \arguments{
 \item{raw_dir}{Destination directory. Created if missing. Defaults to
-\code{raw} under \code{getOption("esi.data_dir")} (or \code{\link[tools:R_user_dir]{tools::R_user_dir()}}).}
+\code{raw} under the default \code{output_dir} of \code{\link[=esi_build]{esi_build()}}.}
 
 \item{api_key}{MOSPI API key. If \code{NULL}, reads \code{MOSPI_KEY} from the
 environment.}

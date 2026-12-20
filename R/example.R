@@ -32,7 +32,7 @@ esi_example_data <- function(dir = tempfile("esi_example_")) {
       hostel_fee_expenditure = c("100", "", "")
     )
   )
-  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = file.path(dir, "labels.duckdb"))
+  con <- DBI::dbConnect(.duckdb_drv(), dbdir = file.path(dir, "labels.duckdb"))
   on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
   for (nm in names(tables)) {
     tmp <- paste0("tmp_", nm)

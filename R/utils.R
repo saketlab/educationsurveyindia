@@ -8,11 +8,12 @@
   invisible(TRUE)
 }
 
-#' Default data directory: `esi.data_dir` option, else the CRAN-sanctioned
-#' per-user data dir (CRAN forbids writing to the home directory by default)
+#' Default data directory: `ESI_DATA_DIR`, else the `esi.data_dir` option, else
+#' the per-user data dir (CRAN forbids writing to the home directory by default)
 #' @noRd
 .esi_default_dir <- function() {
-  getOption("esi.data_dir", tools::R_user_dir("educationsurveyindia", "data"))
+  env <- trimws(Sys.getenv("ESI_DATA_DIR"))
+  if (nzchar(env)) env else getOption("esi.data_dir", tools::R_user_dir("educationsurveyindia", "data"))
 }
 
 #' Check mospiR is installed and resolve the API key (argument, else MOSPI_KEY)
@@ -34,4 +35,13 @@
     ))
   }
   api_key
+}
+
+# keeps DuckDB out of ~/.duckdb (CRAN policy); older duckdb has no shared_home
+.duckdb_drv <- function() {
+  if ("shared_home" %in% names(formals(duckdb::duckdb))) {
+    duckdb::duckdb(shared_home = FALSE)
+  } else {
+    duckdb::duckdb()
+  }
 }

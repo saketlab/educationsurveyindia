@@ -51,3 +51,11 @@ test_that("esi_expenditure_by_category casts string columns and counts missing a
   expect_equal(hostel$mean_expenditure[hostel$state == "27"], 0)
   expect_setequal(unique(out$category), c("school_exp_course_fee", "hostel_fee_expenditure"))
 })
+
+test_that("by accepts only columns of the person table", {
+  con <- esi_connect(.make_fixture())
+  withr::defer(esi_disconnect(con))
+  for (f in list(esi_school_participation, esi_expenditure_by_state, esi_coaching, esi_expenditure_by_category)) {
+    expect_error(f(con, by = "substr(state, 1, 1)"), "not a column")
+  }
+})

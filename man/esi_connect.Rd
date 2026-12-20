@@ -8,8 +8,9 @@ esi_connect(data_dir = NULL, read_only = TRUE)
 }
 \arguments{
 \item{data_dir}{Path to directory containing Parquet files and
-\code{labels.duckdb}. If \code{NULL}, uses \code{getOption("esi.data_dir")}, else
-\code{\link[tools:R_user_dir]{tools::R_user_dir()}} (the \code{\link[=esi_build]{esi_build()}} default).}
+\code{labels.duckdb}. If \code{NULL}, uses the \code{ESI_DATA_DIR} environment
+variable, else \code{getOption("esi.data_dir")}, else \code{\link[tools:R_user_dir]{tools::R_user_dir()}}
+(the \code{\link[=esi_build]{esi_build()}} default).}
 
 \item{read_only}{Logical; if \code{TRUE} (default), attach the labels
 database read-only.}

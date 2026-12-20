@@ -44,8 +44,9 @@
 #'   `file.path(output_dir, "raw")` via [esi_download()], reusing files a
 #'   previous run already downloaded there.
 #' @param output_dir Path where Parquet files and `labels.duckdb` are
-#'   written. Created if missing. Defaults to `getOption("esi.data_dir")`,
-#'   or [tools::R_user_dir()] when that option is unset.
+#'   written. Created if missing. Defaults to the `ESI_DATA_DIR`
+#'   environment variable, else `getOption("esi.data_dir")`, else
+#'   [tools::R_user_dir()].
 #' @param api_key MOSPI API key. If `NULL`, reads `MOSPI_KEY` from the
 #'   environment. Only used when `raw_dir` is `NULL`.
 #' @param overwrite If `TRUE`, re-download the raw files even if they are
@@ -83,18 +84,15 @@ esi_build <- function(raw_dir = NULL,
   codes <- .esi_read_codes(file.path(raw_dir, .ESI_CODES_FILE))
 
   labels_db <- file.path(output_dir, "labels.duckdb")
-  labels_con <- DBI::dbConnect(duckdb::duckdb(), dbdir = labels_db)
+  labels_con <- DBI::dbConnect(.duckdb_drv(), dbdir = labels_db)
   on.exit(DBI::dbDisconnect(labels_con, shutdown = TRUE), add = TRUE)
-  # recreate so a rebuild does not append duplicate label rows
-  DBI::dbExecute(labels_con, "DROP TABLE IF EXISTS meta_variable_labels")
-  DBI::dbExecute(labels_con, "DROP TABLE IF EXISTS meta_value_labels")
   DBI::dbExecute(labels_con, "
-    CREATE TABLE meta_variable_labels (
+    CREATE TABLE IF NOT EXISTS meta_variable_labels (
       table_name VARCHAR, variable VARCHAR, variable_label VARCHAR
     )
   ")
   DBI::dbExecute(labels_con, "
-    CREATE TABLE meta_value_labels (
+    CREATE TABLE IF NOT EXISTS meta_value_labels (
       table_name VARCHAR, variable VARCHAR, value VARCHAR, label VARCHAR
     )
   ")
@@ -104,14 +102,18 @@ esi_build <- function(raw_dir = NULL,
     dta_path <- file.path(dta_dir, spec$file)
     pq_path <- file.path(output_dir, paste0(tbl_name, ".parquet"))
     if (!file.exists(dta_path)) {
-      cli::cli_warn("Missing {.file {spec$file}}, skipping {.val {tbl_name}}.")
-      unlink(pq_path) # its labels were just dropped, so a stale table would be unlabelled
+      # keep the table and labels of an earlier build
+      cli::cli_warn("Missing {.file {spec$file}}, skipping {.val {tbl_name}}.", class = "esi_missing_file", table = tbl_name)
       next
     }
 
     cli::cli_inform(c("i" = "Reading {.file {spec$file}}"))
     df <- haven::read_dta(dta_path)
 
+    # a rebuild must not duplicate label rows
+    for (meta in c("meta_variable_labels", "meta_value_labels")) {
+      DBI::dbExecute(labels_con, sprintf("DELETE FROM %s WHERE table_name = ?", meta), params = list(tbl_name))
+    }
     .esi_extract_labels(labels_con, tbl_name, df, codes)
 
     df <- tibble::as_tibble(lapply(df, haven::zap_labels))
@@ -206,7 +208,7 @@ esi_build <- function(raw_dir = NULL,
 #' downloaded again unless `overwrite = TRUE`, so repeated calls are cheap.
 #'
 #' @param raw_dir Destination directory. Created if missing. Defaults to
-#'   `raw` under `getOption("esi.data_dir")` (or [tools::R_user_dir()]).
+#'   `raw` under the default `output_dir` of [esi_build()].
 #' @param api_key MOSPI API key. If `NULL`, reads `MOSPI_KEY` from the
 #'   environment.
 #' @param overwrite If `TRUE`, download and extract again even if the files

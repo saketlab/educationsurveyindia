@@ -7,8 +7,9 @@
 #' lazy-evaluated via dplyr; call [dplyr::collect()] to materialise.
 #'
 #' @param data_dir Path to directory containing Parquet files and
-#'   `labels.duckdb`. If `NULL`, uses `getOption("esi.data_dir")`, else
-#'   [tools::R_user_dir()] (the [esi_build()] default).
+#'   `labels.duckdb`. If `NULL`, uses the `ESI_DATA_DIR` environment
+#'   variable, else `getOption("esi.data_dir")`, else [tools::R_user_dir()]
+#'   (the [esi_build()] default).
 #' @param read_only Logical; if `TRUE` (default), attach the labels
 #'   database read-only.
 #' @return A DBI connection object (DuckDB).
@@ -22,7 +23,7 @@ esi_connect <- function(data_dir = NULL, read_only = TRUE) {
   if (!dir.exists(data_dir)) {
     cli::cli_abort(c(
       "Data directory {.path {data_dir}} does not exist.",
-      "i" = "Pass {.arg data_dir} or set {.code options(esi.data_dir = '...')}.",
+      "i" = "Pass {.arg data_dir} or set {.envvar ESI_DATA_DIR} or {.code options(esi.data_dir = '...')}.",
       "i" = "Run {.fn esi_build} first to generate the data files."
     ))
   }
@@ -36,7 +37,7 @@ esi_connect <- function(data_dir = NULL, read_only = TRUE) {
     ))
   }
 
-  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = ":memory:")
+  con <- DBI::dbConnect(.duckdb_drv(), dbdir = ":memory:")
 
   tbl_names <- character(0)
   for (pq in pq_files) {

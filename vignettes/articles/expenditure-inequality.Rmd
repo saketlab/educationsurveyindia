@@ -230,7 +230,8 @@ ggplot(by_district, aes(rank, mean_total_expenditure)) +
   geom_point(color = blue, size = 0.8) +
   geom_hline(yintercept = national$mean_total_expenditure, linetype = "dashed", color = "grey40") +
   scale_y_continuous(labels = rs, transform = "log10") +
-  labs(x = "District, in order of expenditure", y = "Mean expenditure (Rs/year)",
+  labs(
+    x = "District, in order of expenditure", y = "Mean expenditure (Rs/year)",
     title = "Education expenditure by district",
     subtitle = sprintf("%d districts with %d or more students. Dashed line: national mean", nrow(by_district), MIN_N)
   ) +
@@ -308,13 +309,15 @@ sc$state_name <- factor(ESI_STATE_CODES[sc$state], levels = state_order)
 
 ```{r state-class-plot, fig.height = 9}
 heatmap(sc, "class", "state_name", "mean_total_expenditure") +
-  scale_fill_distiller(palette = "Spectral", transform = "log10", labels = rs,
+  scale_fill_distiller(
+    palette = "Spectral", transform = "log10", labels = rs,
     na.value = "grey85", name = "Rs/year"
   ) +
   labs(title = "Expenditure by state and class")
 
 heatmap(sc, "class", "state_name", "relative") +
-  scale_fill_distiller(palette = "Spectral", transform = "log2", limits = symmetric,
+  scale_fill_distiller(
+    palette = "Spectral", transform = "log2", limits = symmetric,
     na.value = "grey85", breaks = c(0.25, 0.5, 1, 2, 4), labels = c("0.25", "0.5", "1", "2", "4"),
     name = "Relative to\nstate mean"
   ) +
@@ -334,7 +337,8 @@ split_heatmap <- function(col, keep) {
   d$state_name <- factor(ESI_STATE_CODES[d$state], levels = state_order)
   heatmap(d, "class", "state_name", "mean_total_expenditure") +
     facet_wrap(col) +
-    scale_fill_distiller(palette = "Spectral", transform = "log10", labels = rs,
+    scale_fill_distiller(
+      palette = "Spectral", transform = "log10", labels = rs,
       na.value = "grey85", name = "Rs/year"
     )
 }
@@ -389,7 +393,8 @@ category_heatmap <- function(by = NULL, keep = NULL) {
     d[[by]] <- factor(d[[by]], levels = keep)
   }
   p <- heatmap(d, "class", "label", "mean_expenditure") +
-    scale_fill_distiller(palette = "Spectral", transform = "log10", labels = rs, breaks = 10^(0:4),
+    scale_fill_distiller(
+      palette = "Spectral", transform = "log10", labels = rs, breaks = 10^(0:4),
       na.value = "grey85", name = "Rs/year"
     )
   if (!is.null(by)) p <- p + facet_wrap(by)
@@ -485,7 +490,8 @@ cd$rank <- rank(cd$coaching_rate, ties.method = "first")
 ggplot(cd, aes(rank, coaching_rate)) +
   geom_point(color = blue, size = 0.8) +
   scale_y_continuous(labels = label_percent()) +
-  labs(x = "District, in order of coaching rate", y = "Students with private coaching",
+  labs(
+    x = "District, in order of coaching rate", y = "Students with private coaching",
     title = "Private coaching by district",
     subtitle = sprintf("%d districts with %d or more students", nrow(cd), MIN_N)
   ) +

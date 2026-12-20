@@ -8,7 +8,7 @@ template:
   light-switch: true
   preset: default
   bslib:
-    primary: "#0071e3"
+    primary: "#1476DC"
     border-radius: "0.5rem"
   includes:
     in_header: |
@@ -26,10 +26,8 @@ home:
     the MoSPI microdata portal.
 
   links:
-  - text: Browse source code
-    href: https://github.com/saketkc/educationsurveyindia
-  - text: Report a bug
-    href: https://github.com/saketkc/educationsurveyindia/issues
+  - text: Compare with other surveys (bharatverse)
+    href: https://bharatverse.saketlab.org
 
 navbar:
   structure:
@@ -67,6 +65,9 @@ reference:
   - esi_download
   - esi_build
   - esi_cli
+  - esi_install_cli
+  - esi_cli_path
+  - esi_indicators
 
 - title: "Connect"
   contents:
@@ -108,5 +109,5 @@ footer:
     left: developed_by
     right: built_with
   components:
-    developed_by: "Developed by [Saket Lab](https://saketlab.org)"
+    developed_by: "Developed by [Saket Choudhary](https://saketlab.org)"
     built_with: "Built with [pkgdown](https://pkgdown.r-lib.org/)"

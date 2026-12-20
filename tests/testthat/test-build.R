@@ -65,3 +65,13 @@ test_that(".esi_extract_labels writes a codebook code once when the codebook rep
   .esi_extract_labels(con, "household", df, codes)
   expect_equal(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM meta_value_labels")$n, 1)
 })
+
+test_that("a build with a missing raw file keeps the earlier table and gives exit status 1", {
+  raw <- .make_raw_dir()
+  out <- withr::local_tempdir()
+  person <- file.path(out, "person.parquet")
+  arrow::write_parquet(data.frame(x = 1), person)
+  expect_equal(suppressMessages(suppressWarnings(esi_cli(c("build", "--raw-dir", raw, "--output-dir", out)))), 1L)
+  expect_true(file.exists(person))
+  expect_true(file.exists(file.path(out, "household.parquet")))
+})

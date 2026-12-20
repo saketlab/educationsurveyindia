@@ -2,7 +2,7 @@
 % Please edit documentation in R/query.R
 \name{esi_state_household_summary}
 \alias{esi_state_household_summary}
-\title{Household-level education spending summary by state}
+\title{Household summary by state}
 \usage{
 esi_state_household_summary(con)
 }
@@ -10,12 +10,19 @@ esi_state_household_summary(con)
 \item{con}{Connection from \code{\link[=esi_connect]{esi_connect()}}.}
 }
 \value{
-Tibble with \code{state}, \code{n_households}, \code{share_with_student},
-\code{mean_monthly_expenditure}.
+Tibble with \code{state}, \code{n_households}, \code{share_with_student} (weighted
+share of households with an erstwhile member who studies) and
+\code{mean_monthly_expenditure} (rupees).
 }
 \description{
-Weighted mean usual monthly consumption expenditure allocated to
-education-attending households, from the \code{household} table.
+Weighted mean usual monthly consumption expenditure of all households, from
+the \code{household} table.
+}
+\details{
+\code{share_with_student} is not the share of households with a student. It uses
+\code{any_member_attending_school}, which asks about \emph{erstwhile} household
+members: persons who left the household to study. For the enrolment of
+current members, use \code{\link[=esi_school_participation]{esi_school_participation()}}.
 }
 \examples{
 con <- esi_connect(esi_example_data())

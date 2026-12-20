@@ -18,8 +18,9 @@ esi_build(
 previous run already downloaded there.}
 
 \item{output_dir}{Path where Parquet files and \code{labels.duckdb} are
-written. Created if missing. Defaults to \code{getOption("esi.data_dir")},
-or \code{\link[tools:R_user_dir]{tools::R_user_dir()}} when that option is unset.}
+written. Created if missing. Defaults to the \code{ESI_DATA_DIR}
+environment variable, else \code{getOption("esi.data_dir")}, else
+\code{\link[tools:R_user_dir]{tools::R_user_dir()}}.}
 
 \item{api_key}{MOSPI API key. If \code{NULL}, reads \code{MOSPI_KEY} from the
 environment. Only used when \code{raw_dir} is \code{NULL}.}
